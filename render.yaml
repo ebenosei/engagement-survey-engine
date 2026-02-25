@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: engagement-survey-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    rootDir: backend
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./data/surveys.db
+      - key: CORS_ORIGINS
+        value: https://engagement-survey-frontend.onrender.com
+    disk:
+      name: survey-data
+      mountPath: /app/data
+      sizeGB: 1
+
+  - type: web
+    name: engagement-survey-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://engagement-survey-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

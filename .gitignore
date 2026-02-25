@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+*.db
+
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Build
+*.tsbuildinfo
+
+# Data
+backend/data/
